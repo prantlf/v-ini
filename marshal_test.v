@@ -259,11 +259,11 @@ answer = 42
 
 struct Opts {
 	tag_prefix   string = 'v' @[json: 'tag-prefix']
-	body_re      string @[json: 'body-re']
+	body_re      string       @[json: 'body-re']
 	version_re   string            = r'^\s*(?<heading>#+)\s+(?:(?<version>\d+\.\d+\.\d+(?:-[.0-9A-Za-z-]+)?)|(?:\[(?<version>\d+\.\d+\.\d+(?:-[.0-9A-Za-z-]+)?)\])).+\((?<date>[-\d]+)\)\s*$' @[json: 'version-re']
 	prolog       string            = '# Changes'
-	version_tpl  string            = '{heading} [{version}]({repo_url}/compare/{tag_prefix}{prev_version}...{tag_prefix}{version}) ({date})'            @[json: 'version-tpl']
-	logged_types []string          = ['feat', 'fix', 'perf']          @[json: 'logged-types'; split]
+	version_tpl  string            = '{heading} [{version}]({repo_url}/compare/{tag_prefix}{prev_version}...{tag_prefix}{version}) ({date})' @[json: 'version-tpl']
+	logged_types []string          = ['feat', 'fix', 'perf'] @[json: 'logged-types'; split]
 	type_mapping map[string]string = {
 		'defect':  'fix'
 		'feature': 'feat'

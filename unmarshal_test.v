@@ -45,8 +45,8 @@ struct Opts {
 	version_re   string
 	prolog       string
 	version_tpl  string
-	logged_types []string          = ['feat', 'fix', 'perf']          @[json: 'logged-types'; split]
-	type_mapping map[string]string = {} @[json: 'type-mapping']
+	logged_types []string          = ['feat', 'fix', 'perf'] @[json: 'logged-types'; split]
+	type_mapping map[string]string = {}                      @[json: 'type-mapping']
 	type_titles  map[string]string = {
 		'feat':            'Features'
 		'fix':             'Bug Fixes'

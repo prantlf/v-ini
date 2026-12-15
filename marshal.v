@@ -138,9 +138,7 @@ pub fn marshal_out[T](typ &T, mut output Output, opts &MarshalOpts) ! {
 						} else {
 							output.write_string(unsafe { int(val) }.str())!
 						}
-					} $else $if field.typ is ?int || field.typ is ?u8 || field.typ is ?u16
-						|| field.typ is ?u32 || field.typ is ?u64 || field.typ is ?i8
-						|| field.typ is ?i16 || field.typ is ?i64 || field.typ is ?bool {
+					} $else $if field.typ is ?int || field.typ is ?u8 || field.typ is ?u16 || field.typ is ?u32 || field.typ is ?u64 || field.typ is ?i8 || field.typ is ?i16 || field.typ is ?i64 || field.typ is ?bool {
 						output.write_string(val.str())!
 					} $else $if field.typ is ?f32 {
 						output.write_string(number32_to_string(val))!
@@ -168,9 +166,7 @@ pub fn marshal_out[T](typ &T, mut output Output, opts &MarshalOpts) ! {
 							} else {
 								output.write_string(unsafe { int(val) }.str())!
 							}
-						} $else $if field.typ is int || field.typ is u8 || field.typ is u16
-							|| field.typ is u32 || field.typ is u64 || field.typ is i8
-							|| field.typ is i16 || field.typ is i64 || field.typ is bool {
+						} $else $if field.typ is int || field.typ is u8 || field.typ is u16 || field.typ is u32 || field.typ is u64 || field.typ is i8 || field.typ is i16 || field.typ is i64 || field.typ is bool {
 							val := typ.$(field.name)
 							output.write_string(val.str())!
 						} $else $if field.typ is f32 {
@@ -295,7 +291,6 @@ pub fn marshal_struct[T](typ &T, mut output Output, opts &MarshalOpts) ! {
 			$if field.is_option {
 				mut val_opt := typ.$(field.name)
 				if val := val_opt {
-					dirty = true
 					output.write_string(json_name)!
 					output.write_string(' = ')!
 					$if field.is_enum {
@@ -304,9 +299,7 @@ pub fn marshal_struct[T](typ &T, mut output Output, opts &MarshalOpts) ! {
 						} else {
 							output.write_string(unsafe { int(val) }.str())!
 						}
-					} $else $if field.typ is ?int || field.typ is ?u8 || field.typ is ?u16
-						|| field.typ is ?u32 || field.typ is ?u64 || field.typ is ?i8
-						|| field.typ is ?i16 || field.typ is ?i64 || field.typ is ?bool {
+					} $else $if field.typ is ?int || field.typ is ?u8 || field.typ is ?u16 || field.typ is ?u32 || field.typ is ?u64 || field.typ is ?i8 || field.typ is ?i16 || field.typ is ?i64 || field.typ is ?bool {
 						output.write_string(val.str())!
 					} $else $if field.typ is ?f32 {
 						output.write_string(number32_to_string(val))!
@@ -332,9 +325,7 @@ pub fn marshal_struct[T](typ &T, mut output Output, opts &MarshalOpts) ! {
 						} else {
 							output.write_string(unsafe { int(val) }.str())!
 						}
-					} $else $if field.typ is int || field.typ is u8 || field.typ is u16
-						|| field.typ is u32 || field.typ is u64 || field.typ is i8
-						|| field.typ is i16 || field.typ is i64 || field.typ is bool {
+					} $else $if field.typ is int || field.typ is u8 || field.typ is u16 || field.typ is u32 || field.typ is u64 || field.typ is i8 || field.typ is i16 || field.typ is i64 || field.typ is bool {
 						val := typ.$(field.name)
 						output.write_string(val.str())!
 					} $else $if field.typ is f32 {
@@ -369,8 +360,7 @@ fn marshal_val[T](val T, mut output Output, opts &MarshalOpts) ! {
 		} else {
 			output.write_string(unsafe { int(val) }.str())!
 		}
-	} $else $if T is int || T is u8 || T is u16 || T is u32 || T is u64 || T is i8 || T is i16
-		|| T is i64 || T is bool {
+	} $else $if T is int || T is u8 || T is u16 || T is u32 || T is u64 || T is i8 || T is i16 || T is i64 || T is bool {
 		output.write_string(val.str())!
 	} $else $if T is f32 {
 		output.write_string(number32_to_string(val))!

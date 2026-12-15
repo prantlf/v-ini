@@ -107,6 +107,7 @@ pub fn decode_writeable_to_opt[T](i &WriteableIni, mut obj T, opts &DecodeOpts) 
 		}
 		globs_len := i.globs_len()
 		if globs_len > 0 {
+			sects_len := i.sections_len()
 			globs := if sects_len == 1 {
 				'property'
 			} else {
@@ -200,7 +201,9 @@ fn decode_props[T, I](mut typ T, i &I, props voidptr, opts &DecodeOpts) ! {
 			}
 
 			if skip {
-				d.log('skip field "%s"', json_name)
+				if d.is_enabled() {
+					d.log_str('skip field "${json_name}"')
+				}
 			} else if val := i.get_prop_val(props, json_name) {
 				if d.is_enabled() {
 					short_val := d.shorten(val)
@@ -326,9 +329,13 @@ fn decode_sects[T, I](mut typ T, i &I, opts &DecodeOpts) ! {
 			}
 
 			if skip {
-				d.log('skip field "%s"', json_name)
+				if d.is_enabled() {
+					d.log_str('skip field "${json_name}"')
+				}
 			} else if props := i.get_sect_props(json_name) {
-				d.log('fill properties from section "%s" to field "%s"', json_name, field.name)
+				if d.is_enabled() {
+					d.log_str('fill properties from section "${json_name}" to field "${field.name}"')
+				}
 				mut obj := typ.$(field.name)
 				decode_props(mut obj, i, props, opts)!
 				typ.$(field.name) = obj
@@ -354,9 +361,13 @@ fn decode_sects[T, I](mut typ T, i &I, opts &DecodeOpts) ! {
 			}
 
 			if skip {
-				d.log('skip field "%s"', json_name)
+				if d.is_enabled() {
+					d.log_str('skip field "${json_name}"')
+				}
 			} else if props := i.get_sect_props(json_name) {
-				d.log('fill properties from section "%s" to field "%s"', json_name, field.name)
+				if d.is_enabled() {
+					d.log_str('fill properties from section "${json_name}" to field "${field.name}"')
+				}
 				$if field.is_option {
 					mut src := &typ.$(field.name)
 					src = props_to_map_option(src, i, props, opts)!
@@ -384,7 +395,9 @@ fn decode_array[T](mut typ []T, text string, split string, opts &DecodeOpts) ! {
 			start, end := avoid_space(item)
 			item[start..end]
 		}
-		d.log('append "%s" to array', val)
+		if d.is_enabled() {
+			d.log_str('append "${val}" to array')
+		}
 		typ << decode_val[T](val, opts)!
 	}
 }
@@ -408,7 +421,9 @@ fn decode_map[T](_ &map[string]T, text string, split string, entrysplit string, 
 			start_v, end_v := avoid_space(val)
 			val = val[start_v..end_v]
 		}
-		d.log('set value "%s" to key "%s"', val, key)
+		if d.is_enabled() {
+			d.log_str('set value "${val}" to key "${key}')
+		}
 		out[key] = decode_val[T](val, opts)!
 	}
 	return out
